@@ -12,15 +12,17 @@ class Apify < Sinatra::Base
   private
 
   def find_resource
-    resource = Resource.first(conditions: {api_path: params[:resource]})
-    @charset = resource.charset || '.'
+    resource = Resource.where(api_path: params[:resource]).first
     raise Sinatra::NotFound unless resource
+
+    @charset = resource.charset || '.'
     resource
   end
 
   def find_record
     record = find_resource.find(params[:id])
     raise Sinatra::NotFound unless record
+
     record
   end
 

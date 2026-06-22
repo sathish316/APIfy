@@ -1,21 +1,20 @@
 require 'rubygems'
 require 'bundler/setup'
-require 'sinatra'
+
 require 'sinatra/base'
-require 'coffee-script'
-require 'sass/plugin/rack'
-require 'scrapify'
-require 'active_support'
-require 'active_support/inflector'
-require 'mongoid'
 require 'json'
-require 'sinatra/partial'
-require 'sinatra/jsonp'
 require 'uri'
 require 'net/http'
-require 'padrino-helpers'
-require 'kaminari/sinatra'
-require 'rdiscount'
+
+require 'active_support'
+require 'active_support/inflector'
+require 'active_support/core_ext/integer/time'
+
+require 'mongoid'
+require 'kaminari/mongoid'
+require 'kramdown'
+
+require './lib/scrapify'
 
 require './models/expirable'
 require './models/resource'
@@ -35,10 +34,6 @@ require './apps'
 class Apify < Sinatra::Base
   get '/' do
     redirect '/resources'
-  end
-
-  get '/application.js' do
-    coffee :application
   end
 
   get '/about' do

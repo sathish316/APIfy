@@ -2,7 +2,7 @@
 - input_size = defined?(size) ? size : 'medium'
 - input_label = defined?(label) ? label : attribute.capitalize
 - read_only = defined?(read_only) ? read_only : false
-.control-group{class: ('error' if model.errors.get(attribute))}
+.control-group{class: ('error' if model.errors[attribute].any?)}
   %label{for: "#{model_name}_#{attribute}", class: 'control-label'}
     = input_label
   .controls
@@ -10,7 +10,7 @@
       %input{id: "#{model_name}_#{attribute}", name: "#{model_name}[#{attribute}]", value: model.send(attribute), type: 'text', class: "input-#{input_size}", placeholder: (placeholder rescue nil)}
       =# partial help_button, locals: {disabled: true} if defined?(help_button)  
       %span{class: 'help-inline'}
-        = model.errors.get(attribute).try(:first)
+        = model.errors[attribute].first
     - else
       &= model.send(attribute)
 

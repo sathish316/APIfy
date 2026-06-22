@@ -1,4 +1,4 @@
-.control-group{class: ('error' if @resource.errors.get(:api_path))}
+.control-group{class: ('error' if @resource.errors[:api_path].any?)}
   %label{for: 'resource_api_path', class: 'control-label'} API Path
   .controls
     %div.api_path.input-prepend.input-append
@@ -8,4 +8,4 @@
       %span.add-on
         ='.json'
     %span{class: 'help-inline'}
-      = @resource.errors.get(:api_path).try(:first)
+      = @resource.errors[:api_path].first
