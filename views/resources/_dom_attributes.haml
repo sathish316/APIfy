@@ -22,10 +22,10 @@
                 %a.btn.btn-mini.remove_attribute_btn{href: '#'}
                   %i.icon-minus
               %td
-                - name_error = resource.errors.get(:"dom_attributes[#{count}][name]")
+                - name_error = resource.errors[:"dom_attributes[#{count}][name]"].presence
                 %input.input-small{name: "resource[dom_attributes][name][#{count}]", type: 'text', value: name, class: (' error' if name_error), title: (name_error.first if name_error)}
               %td
-                - selector_error = resource.errors.get(:"dom_attributes[#{count}][selector]")
+                - selector_error = resource.errors[:"dom_attributes[#{count}][selector]"].presence
                 %input.input-medium{name: "resource[dom_attributes][selector][#{count}]", type: 'text', value: selector_value, class: (' error' if selector_error), title: (selector_error.first if selector_error)}
               %td
                 %select.span2{name: "resource[dom_attributes][selector_type][#{count}]", value: selector_type}

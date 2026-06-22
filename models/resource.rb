@@ -15,9 +15,9 @@ class Resource
   validates_presence_of :name, :html, :key, :api_path
   validates_uniqueness_of :name, :api_path
 
-  validates_format_of :name, with: /^[a-zA-Z0-9_]+$/
-  validates_format_of :api_path, with: /^[a-zA-Z0-9_]+$/
-  validates_format_of :key, with: /^[a-zA-Z0-9_]+$/
+  validates_format_of :name, with: /\A[a-zA-Z0-9_]+\z/
+  validates_format_of :api_path, with: /\A[a-zA-Z0-9_]+\z/
+  validates_format_of :key, with: /\A[a-zA-Z0-9_]+\z/
   validate :validate_dom_attributes
 
   before_update :reset_data
@@ -26,14 +26,13 @@ class Resource
 
   scope :catalog, lambda {|char| where(name: /^#{char}/i)}
 
-  after_create :refresh_count
   include Expirable
 
   def all(params={})
     url = url_for(html, params)
     data_cache = dynamic_url? ? DataCache.find_or_create_by(url: url) : self
     if data_cache.data.nil? or data_cache.expired?
-      logger.info "Parsing url: #{url}"
+      Mongoid.logger.info "Parsing url: #{url}"
       data_cache.data = scraper_for(url).all.map {|record| record.attributes.stringify_keys}
       data_cache.save
     end
@@ -104,9 +103,5 @@ class Resource
       selector = properties['css'] || properties['xpath']
       self.errors.add(:"dom_attributes[#{index}][selector]", "can't be empty") if selector.blank?
     end
-  end
-
-  def refresh_count
-    ResourceCount.refresh!
   end
 end
