@@ -1,7 +1,7 @@
-.thumbnail.thumbnail-medium
+.card.h-100.thumbnail-medium
   %a{href: "http://randomsub.heroku.com", target: '_blank'}
-    %img{alt: "Sudo Make Me a Sub", src: "/img/apps/app_randomsub.png", width: 260, height: 180}
-  .caption
+    %img{alt: "Sudo Make Me a Sub", src: "/img/apps/app_randomsub.png", class: "card-img-top", width: 260, height: 180}
+  .card-body
     %h5
       Random Sub
     %p.description
@@ -11,7 +11,7 @@
         %img{alt: "qrcode", src: "/img/qrcode-icon.jpg", class: 'qrcode'}
       %a.btn.btn-primary{href: "http://randomsub.heroku.com", target: '_blank'}
         App
-      %a.btn{href: "http://apify.heroku.com/resources/4fd8c562da2dcf0001000047", target: '_blank'}
+      %a.btn.btn-outline-secondary{href: "http://apify.heroku.com/resources/4fd8c562da2dcf0001000047", target: '_blank'}
         API
-      %a.btn{href: "https://github.com/apifyapps/sudomakemeasub", target: '_blank'}
+      %a.btn.btn-outline-secondary{href: "https://github.com/apifyapps/sudomakemeasub", target: '_blank'}
         Github

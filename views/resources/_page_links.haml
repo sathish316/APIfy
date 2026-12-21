@@ -1,0 +1,18 @@
+- if resources.total_pages > 1
+  - page_url = lambda { |page| "#{request.path}?#{Rack::Utils.build_query(request.GET.merge('page' => page.to_s))}" }
+  %nav{'aria-label' => 'Pages'}
+    %ul.pagination
+      - unless resources.first_page?
+        %li.page-item
+          %a.page-link{href: page_url.call(1)} &laquo; First
+        %li.page-item
+          %a.page-link{href: page_url.call(resources.prev_page), rel: 'prev'} &lsaquo; Prev
+      - (1..resources.total_pages).each do |page|
+        - if (page - resources.current_page).abs <= 4
+          %li.page-item{class: ('active' if page == resources.current_page)}
+            %a.page-link{href: page_url.call(page)}= page
+      - unless resources.last_page?
+        %li.page-item
+          %a.page-link{href: page_url.call(resources.next_page), rel: 'next'} Next &rsaquo;
+        %li.page-item
+          %a.page-link{href: page_url.call(resources.total_pages)} Last &raquo;

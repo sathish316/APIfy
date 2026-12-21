@@ -2,15 +2,16 @@
 - input_size = defined?(size) ? size : 'medium'
 - input_label = defined?(label) ? label : attribute.capitalize
 - read_only = defined?(read_only) ? read_only : false
-.control-group{class: ('error' if model.errors.get(attribute))}
-  %label{for: "#{model_name}_#{attribute}", class: 'control-label'}
+- field_errors = model.errors[attribute]
+.row.mb-3
+  %label{for: "#{model_name}_#{attribute}", class: 'col-sm-3 col-form-label'}
     = input_label
-  .controls
+  .col-sm-9
     - unless read_only
-      %input{id: "#{model_name}_#{attribute}", name: "#{model_name}[#{attribute}]", value: model.send(attribute), type: 'text', class: "input-#{input_size}", placeholder: (placeholder rescue nil)}
-      =# partial help_button, locals: {disabled: true} if defined?(help_button)  
-      %span{class: 'help-inline'}
-        = model.errors.get(attribute).try(:first)
+      %input{id: "#{model_name}_#{attribute}", name: "#{model_name}[#{attribute}]", value: model.send(attribute), type: 'text', class: "form-control input-#{input_size} #{'is-invalid' if field_errors.any?}", placeholder: (placeholder rescue nil)}
+      =# partial help_button, locals: {disabled: true} if defined?(help_button)
+      .invalid-feedback
+        = field_errors.first
     - else
-      &= model.send(attribute)
-
+      .form-control-plaintext
+        &= model.send(attribute)

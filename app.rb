@@ -1,44 +1,40 @@
-require 'rubygems'
 require 'bundler/setup'
-require 'sinatra'
+require 'securerandom'
+require 'logger'
 require 'sinatra/base'
-require 'coffee-script'
-require 'sass/plugin/rack'
-require 'scrapify'
 require 'active_support'
+require 'active_support/core_ext'
 require 'active_support/inflector'
+require 'scrapify'
 require 'mongoid'
 require 'json'
 require 'sinatra/partial'
 require 'sinatra/jsonp'
 require 'uri'
 require 'net/http'
-require 'padrino-helpers'
-require 'kaminari/sinatra'
+require 'haml'
+require 'kaminari/core'
+require 'kaminari/mongoid'
 require 'rdiscount'
 
-require './models/expirable'
-require './models/resource'
-require './models/resource_count'
-require './models/data_cache'
-require './config'
-require './helper'
+require_relative 'models/expirable'
+require_relative 'models/resource'
+require_relative 'models/resource_count'
+require_relative 'models/data_cache'
+require_relative 'config'
+require_relative 'helper'
 
-require './api'
-require './resource'
-require './tutorial'
-require './cheatsheet'
-require './preview'
-require './api_search'
-require './apps'
+require_relative 'api'
+require_relative 'resource'
+require_relative 'tutorial'
+require_relative 'cheatsheet'
+require_relative 'preview'
+require_relative 'api_search'
+require_relative 'apps'
 
 class Apify < Sinatra::Base
   get '/' do
     redirect '/resources'
-  end
-
-  get '/application.js' do
-    coffee :application
   end
 
   get '/about' do

@@ -2,13 +2,13 @@
   %tbody
     %tr.attribute_row_template{style: 'display:none'}
       %td
-        %a.btn.btn-mini.remove_attribute_btn{href: '#'}
-          %i.icon-minus
+        %a.btn.btn-outline-secondary.btn-sm.remove_attribute_btn{href: '#'}
+          %i.bi.bi-dash-lg
       %td
-        %input.input-small.name{name: "resource[dom_attributes][name][:number]", type: 'text', placeholder: 'attribute name'}
+        %input.form-control.form-control-sm.input-small.name{name: "resource[dom_attributes][name][:number]", type: 'text', placeholder: 'attribute name'}
       %td
-        %input.input-medium.selector{name: "resource[dom_attributes][selector][:number]", type: 'text', placeholder: 'css / xpath selector'}
+        %input.form-control.form-control-sm.input-medium.selector{name: "resource[dom_attributes][selector][:number]", type: 'text', placeholder: 'css / xpath selector'}
       %td
-        %select.span2.selector_type{name: "resource[dom_attributes][selector_type][:number]"}
+        %select.form-select.form-select-sm.selector_type{name: "resource[dom_attributes][selector_type][:number]"}
           %option css
           %option xpath

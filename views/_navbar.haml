@@ -1,30 +1,31 @@
-.navbar
-  .navbar-inner
-    .container
-      %a.brand{href: '/resources'}
-        APIfy
-      .nav-collapse
-        %ul.nav
-          %li{class: ('active' if @current_page == 'resources')}
-            %a{href: '/resources'}
-              APIs
-          %li{class: ('active' if (@current_page == 'create_resource'))}
-            %a{href: '/resources/new'}
-              Create API
-          %li.dropdown{class: ('active' if @current_page == 'tutorial')}
-            %a.dropdown-toggle{'data-toggle' => 'dropdown'}
-              Tutorials
-              %b.caret
-            %ul.dropdown-menu
-              %li
-                %a{href: '/tutorial/create'} Create API
-              %li
-                %a{href: '/tutorial/use'} Use API
-          %li{class: ('active' if @current_page == 'apps')}
-            %a{href: '/apps'}
-              Apps
-          %li{class: ('active' if @current_page == 'about')}
-            %a{href: '/about'}
-              About
-        %form{action: "/resources/search", class: "navbar-search pull-left"}
-          %input{type: "text", placeholder: "Search API", class: "search-query span2", id: 'search-api'}
+%nav.navbar.navbar-expand-lg.navbar-dark.bg-dark.mb-3
+  .container-fluid
+    %a.navbar-brand{href: '/resources'}
+      APIfy
+    %button.navbar-toggler{type: 'button', 'data-bs-toggle' => 'collapse', 'data-bs-target' => '#apify-navbar', 'aria-controls' => 'apify-navbar', 'aria-expanded' => 'false', 'aria-label' => 'Toggle navigation'}
+      %span.navbar-toggler-icon
+    .collapse.navbar-collapse#apify-navbar
+      %ul.navbar-nav.me-auto
+        %li.nav-item
+          %a.nav-link{href: '/resources', class: ('active' if @current_page == 'resources')}
+            APIs
+        %li.nav-item
+          %a.nav-link{href: '/resources/new', class: ('active' if @current_page == 'create_resource')}
+            Create API
+        %li.nav-item.dropdown
+          %a.nav-link.dropdown-toggle{href: '#', role: 'button', 'data-bs-toggle' => 'dropdown', 'aria-expanded' => 'false', class: ('active' if @current_page == 'tutorial')}
+            Tutorials
+          %ul.dropdown-menu
+            %li
+              %a.dropdown-item{href: '/tutorial/create'} Create API
+            %li
+              %a.dropdown-item{href: '/tutorial/use'} Use API
+        %li.nav-item
+          %a.nav-link{href: '/apps', class: ('active' if @current_page == 'apps')}
+            Apps
+        %li.nav-item
+          %a.nav-link{href: '/about', class: ('active' if @current_page == 'about')}
+            About
+      %form.d-flex.position-relative{action: "/resources/search", role: 'search'}
+        %input.form-control.form-control-sm#search-api{type: "search", placeholder: "Search API", autocomplete: 'off', 'aria-label' => 'Search API'}
+        %ul.dropdown-menu.search-results

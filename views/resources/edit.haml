@@ -2,30 +2,30 @@
   mixpanel.track("EditAPI");
 %h2{class: ('locked' if @resource.locked)}
   = "Modify #{@resource.name}"
-  %a.btn.btn-mini.btn-info.edit_api_btn{href: "/resources/#{@resource.id}"}
-    %i.icon-ok
+  %a.btn.btn-sm.btn-info.edit_api_btn{href: "/resources/#{@resource.id}"}
+    %i.bi.bi-check-lg
     Test
 %input#help{type: :hidden, value: '.help-modify,.help-css,.help-xpath'}
 %input#preview-tooltip{type: :hidden, value: 'top'}
 %br
 .row
   %div
-    %form{action: "/resources/#{@resource.id}", method: "POST", class: "form-horizontal"}
+    %form{action: "/resources/#{@resource.id}", method: "POST"}
       %fieldset
         %input{type: 'hidden', name: '_method', value: 'PUT'}
         = partial :"resources/_text_field", locals: {model: @resource, attribute: :description, size: 'xlarge', read_only: @resource.locked}
-        .control-group
-          %label.control-label HTML URL
-          .controls
+        .row.mb-3
+          %label.col-sm-3.col-form-label HTML URL
+          .col-sm-9.col-form-label
             %span
               %a#resource_html{href: @resource.html, target: '_blank'}=@resource.html
             - unless @resource.locked
               %span.right
                 =# partial :"resources/_preview", locals: {disabled: false}
               %span.clear
-        .control-group
-          %label.control-label API Path
-          .controls
+        .row.mb-3
+          %label.col-sm-3.col-form-label API Path
+          .col-sm-9.col-form-label
             %span.api_path
               %a{href: "/api/#{@resource.api_path}.json", target: '_blank'}
                 \/api/#{@resource.api_path}.json
@@ -34,8 +34,8 @@
         .actions
           - unless @resource.locked
             %input.btn.btn-primary{type: 'Submit', value: 'Update'}
-          %a.btn{href: '/resources'}
-            %i.icon-circle-arrow-left
+          %a.btn.btn-outline-secondary{href: '/resources'}
+            %i.bi.bi-arrow-left-circle
             Back to API Listing
     = partial :"resources/_attribute_row_template"
     = partial :"resources/_selectors"

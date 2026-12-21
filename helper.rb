@@ -5,6 +5,5 @@ class Apify < Sinatra::Base
     end
   end
   helpers ::Sinatra::Jsonp
-  register ::Kaminari::Helpers::SinatraHelpers
   register ::Sinatra::Partial
 end
