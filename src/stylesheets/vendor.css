@@ -1,0 +1,5 @@
+/* Third-party styles, bundled by `npm run build:css` */
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.min.css";
+@import "spin.js/spin.css";
+@import "code-prettify/src/prettify.css";

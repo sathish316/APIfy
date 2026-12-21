@@ -2,49 +2,49 @@
   mixpanel.track("TestAPI");
 %h2
   = "#{@resource.name} API"
-  %a.btn.btn-mini.edit_api_btn{href: "/resources/#{@resource.id}/edit"}
-    %i.icon-edit
+  %a.btn.btn-outline-secondary.btn-sm.edit_api_btn{href: "/resources/#{@resource.id}/edit"}
+    %i.bi.bi-pencil-square
     Edit
 %input#help{type: :hidden, value: '.help-use,.help-test'}
 .row
-  .span6
-    %dl.dl-horizontal
-      .section
-        %dt Description
-        %dd
+  .col-lg-10
+    %dl
+      .section.row
+        %dt.col-sm-3 Description
+        %dd.col-sm-9
           &= @resource.description || @resource.name
-      .section
-        %dt HTML URL
-        %dd
+      .section.row
+        %dt.col-sm-3 HTML URL
+        %dd.col-sm-9
           %a{href: @resource.html, target: '_blank'}
             &= @resource.html
-      .section
-        %dt Index API
-        %dd
+      .section.row
+        %dt.col-sm-3 Index API
+        %dd.col-sm-9
           .api_url
             %a{href: "/api/#{@resource.api_path}.json", target: '_blank'}
               \/api/#{@resource.api_path}.json
             - if @resource.dynamic_url?
               ?
-              %input.input-large#query_params{value: @resource.example_url_attributes}
+              %input.form-control.form-control-sm.d-inline-block.w-auto.input-large#query_params{value: @resource.example_url_attributes}
           %pre#index_json_output
             Test API JSON output here
           .api_test
             %button.btn.btn-info#test_index_api{"data-url" => "/api/#{@resource.api_path}.json"} Test API
-      = unless @resource.dynamic_url?
-        .section
-          %dt Show API
-          %dd
+      - unless @resource.dynamic_url?
+        .section.row
+          %dt.col-sm-3 Show API
+          %dd.col-sm-9
             .api_url
               %span.api_path
                 = "/api/#{@resource.api_path}/"
-                %input.input-small#show_api_id
+                %input.form-control.form-control-sm.d-inline-block.w-auto.input-small#show_api_id
                 = ".json"
             %pre#show_json_output
               Test API JSON output here
             .api_test
               %button.btn.btn-info#test_show_api{"data-url" => "/api/#{@resource.api_path}/:id.json"} Test API
-            %a.right.btn{href: '/resources'}
-              %i.icon-circle-arrow-left
+            %a.btn.btn-outline-secondary.float-end{href: '/resources'}
+              %i.bi.bi-arrow-left-circle
               Back to API Listing
             .clear

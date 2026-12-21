@@ -3,44 +3,35 @@ require 'sinatra/base'
 class Apify < Sinatra::Base
   configure do
     enable :sessions
+    set :session_secret, ENV.fetch('SESSION_SECRET') { SecureRandom.hex(64) }
   end
 
   use Rack::MethodOverride
 
   set :root, File.dirname(__FILE__)
 
-  # Sass config
-  use Sass::Plugin::Rack
+  # The views were written for Haml 3, which did not escape `=` output.
+  # `&=` still escapes where the views ask for it.
+  set :haml, escape_html: false
 
-  configure :production do
-    use Rack::Static,
-        urls: ['/stylesheets'],
-        root: File.expand_path('../tmp', __FILE__)
-
-    Sass::Plugin.options.merge!({
-      template_location: 'public/stylesheets/sass',
-      css_location: 'tmp/stylesheets'
-      })
-  end
+  # Stylesheets and scripts are built into public/ by `npm run build`
+  # (see package.json), so Sinatra serves them as static files.
 
   # Mongoid Heroku and Local config
   configure do
     Mongoid.configure do |config|
-      if ENV['MONGOLAB_URI']
-        conn = Mongo::Connection.from_uri(ENV['MONGOLAB_URI'])
-        uri = URI.parse(ENV['MONGOLAB_URI'])
-        config.master = conn.db(uri.path.gsub(/^\//, ''))
-      else
-        config.master = Mongo::Connection.from_uri("mongodb://localhost:27017").db('apify')
-      end
+      uri = ENV['MONGODB_URI'] || ENV['MONGOLAB_URI'] || 'mongodb://localhost:27017/apify'
+      config.clients.default = { uri: uri }
     end
+    Mongoid.logger.level = Logger::WARN
+    Mongo::Logger.logger.level = Logger::WARN
   end
 
   # NewRelic config
   configure :production do
     require 'newrelic_rpm'
   end
-  
+
   # Error config
   not_found do
     haml :'404'

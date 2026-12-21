@@ -2,15 +2,15 @@
   mixpanel.track("CreateAPI");
 %h2 
   Create API
-  %a.btn.right{href: "/tutorial/create"}
-    %i.icon-book
+  %a.btn.btn-outline-secondary.float-end{href: "/tutorial/create"}
+    %i.bi.bi-book
     View Tutorial
 %input#help{type: :hidden, value: '.help-create,.help-css,.help-xpath'}
 %input#preview-tooltip{type: :hidden, value: 'right'}
 %br
 .row
   %div
-    %form{action: "/resources", method: "POST", class: "form-horizontal"}
+    %form{action: "/resources", method: "POST"}
       %fieldset
         = partial :"resources/_text_field", locals: {model: @resource, attribute: :name}
         = partial :"resources/_text_field", locals: {model: @resource, attribute: :description, size: 'xlarge'}
@@ -20,8 +20,8 @@
         = partial :"resources/_dom_attributes", locals: {resource: @resource}
         .actions
           %input.btn.btn-primary{type: 'Submit', value: 'Create API'}
-          %a.btn{href: '/resources'}
-            %i.icon-circle-arrow-left
+          %a.btn.btn-outline-secondary{href: '/resources'}
+            %i.bi.bi-arrow-left-circle
             Back to API Listing
     = partial :"resources/_attribute_row_template"
     = partial :"resources/_selectors"

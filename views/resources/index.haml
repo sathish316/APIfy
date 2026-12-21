@@ -1,9 +1,9 @@
 %script{type: 'text/javascript'}
   mixpanel.track("ListAPIs");
 .row
-  .apify_overview
+  .col-12.apify_overview
     %img{src: '/img/apify.png'}
-.span6
+%div
   %h2
     Apify APIs
     .home-buttons.right
@@ -14,6 +14,6 @@
 %input#help{type: :hidden, value: '.help-intro,.help-getting-started'}
 .clear
 = partial :"resources/_pagination", locals: {catalog: @catalog}
-.content.span6
+.content
   = partial :"resources/_listing", locals: {resources: @resources}
-  = paginate @resources
+  = partial :"resources/_page_links", locals: {resources: @resources}

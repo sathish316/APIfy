@@ -1,0 +1,35 @@
+{
+  "name": "apify",
+  "private": true,
+  "description": "Front-end build for APIfy: TypeScript, Bootstrap and styles",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "npm run build:js && npm run build:css",
+    "build:js": "esbuild src/javascripts/main.ts --bundle --minify --sourcemap --target=es2022 --outfile=public/build/app.js",
+    "build:css": "esbuild src/stylesheets/vendor.css --bundle --minify --loader:.woff=file --loader:.woff2=file --outfile=public/build/vendor.css && sass --no-source-map --style=compressed src/stylesheets/styles.scss public/build/styles.css",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/javascripts/*.test.ts",
+    "heroku-postbuild": "npm run build"
+  },
+  "dependencies": {
+    "@popperjs/core": "^2.11.8",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "code-prettify": "^0.1.0",
+    "jquery": "^4.1.0",
+    "spin.js": "^4.1.2"
+  },
+  "devDependencies": {
+    "@types/bootstrap": "^5.2.11",
+    "@types/jquery": "^4.0.1",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "sass": "^2.2.0",
+    "typescript": "^7.1.2"
+  }
+}

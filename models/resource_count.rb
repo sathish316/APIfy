@@ -9,23 +9,15 @@ class ResourceCount
     end
   end
 
+  # Counts resources by the first letter of their name and stores the counts
+  # in the resource_counts collection, one document per letter:
+  # { _id: 'A', value: { count: 12 } }
   def self.refresh!
-    map = %Q{
-      function() {
-        emit(this.name.toUpperCase()[0], {count: 1});
-      }
-    }
-
-    reduce = %Q{
-      function(key, values) {
-        var result = { count: 0 };
-        values.forEach(function(value) {
-          result.count += value.count;
-        });
-        return result;
-      }
-    }
-    Resource.collection.map_reduce(map, reduce, :out => 'resource_counts')
+    pipeline = [
+      { '$group' => { '_id' => { '$toUpper' => { '$substrCP' => ['$name', 0, 1] } }, 'count' => { '$sum' => 1 } } },
+      { '$project' => { 'value' => { 'count' => '$count' } } },
+      { '$out' => 'resource_counts' }
+    ]
+    Resource.collection.aggregate(pipeline).to_a
   end
 end
-

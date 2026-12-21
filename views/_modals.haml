@@ -1,4 +1,19 @@
-.modal.fade#css-modal
-  = partial 'cheatsheets/css'
-.modal.fade#xpath-modal
-  = partial 'cheatsheets/xpath'
+.modal.fade#css-modal{tabindex: '-1', 'aria-hidden' => 'true'}
+  .modal-dialog.modal-lg.modal-dialog-scrollable
+    .modal-content
+      = partial 'cheatsheets/css'
+.modal.fade#xpath-modal{tabindex: '-1', 'aria-hidden' => 'true'}
+  .modal-dialog.modal-lg.modal-dialog-scrollable
+    .modal-content
+      = partial 'cheatsheets/xpath'
+.modal.fade#preview-modal{tabindex: '-1', 'aria-hidden' => 'true'}
+  .modal-dialog.modal-fullscreen
+    .modal-content
+      .modal-header
+        %h5.modal-title Preview
+        %button.btn-close{type: 'button', 'data-bs-dismiss' => 'modal', 'aria-label' => 'Close'}
+      .modal-body.preview-body
+.modal.fade#qrcode-modal{tabindex: '-1', 'aria-hidden' => 'true'}
+  .modal-dialog.modal-sm.modal-dialog-centered
+    .modal-content
+      .modal-body.text-center.qrcode-body

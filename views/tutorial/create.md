@@ -62,7 +62,7 @@ It's time to "*break out emacs and modify the perl script*" to fetch all episode
     If you want to use APIs from Ruby, Javascript (JSONP), Mobile or any platform, check out examples [here](/tutorial/use)
     <br/>
 
-6. You can also <a class='btn btn-mini btn-info edit_api_btn' href='/resources/4fc1d1d034b055e4a0000001'><i class='icon-ok'></i>Test</a> your API directly from APIfy
+6. You can also <a class='btn btn-sm btn-info edit_api_btn' href='/resources/4fc1d1d034b055e4a0000001'><i class='bi bi-check-lg'></i>Test</a> your API directly from APIfy
 
     ![Inspect](/img/tutorial_test.png)
 

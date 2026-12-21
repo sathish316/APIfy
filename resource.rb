@@ -45,7 +45,7 @@ class Apify < Sinatra::Base
   put '/resources/:id' do
     extract_attributes(params[:resource])
     @resource = Resource.find(params[:id])
-    if @resource.update_attributes(params[:resource])
+    if @resource.update(params[:resource])
       redirect "/resources/#{@resource.id}"
     else
       haml :"resources/edit"
